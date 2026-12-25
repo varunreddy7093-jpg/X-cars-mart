@@ -1,6 +1,7 @@
 services:
   - type: web
     name: x-cars-mart
+    autoDeployTrigger: commit
     runtime: python
     buildCommand: pip install -r requirements.txt
     startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
