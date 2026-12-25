@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: x-cars-mart
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/bootstrap
+    envVars:
+      - key: XCM_HTTPS
+        value: "1"
+      - key: XCM_DATA_DIR
+        value: /var/data
+      - key: XCM_UPLOAD_DIR
+        value: /var/data/uploads
+    disk:
+      name: x-cars-mart-data
+      mountPath: /var/data
+      sizeGB: 1
